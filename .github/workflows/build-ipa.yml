@@ -13,27 +13,38 @@ permissions:
 jobs:
   build-ipa:
     name: Build and package IPA
-    runs-on: macos-14
+    runs-on: macos-15
     timeout-minutes: 45
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Select Xcode
+      - name: Select latest installed Xcode
+        id: xcode
         run: |
-          sudo xcode-select -s /Applications/Xcode_16.0.app/Contents/Developer
+          XCODE_APP=$(ls -d /Applications/Xcode*.app | sort -V | tail -1)
+          echo "Using $XCODE_APP"
+          sudo xcode-select -s "$XCODE_APP/Contents/Developer"
           xcodebuild -version
 
+      - name: Determine signing mode
+        id: signing
+        env:
+          CERT_P12_BASE64: ${{ secrets.SIGNING_CERT_P12_BASE64 }}
+        run: |
+          if [ -n "$CERT_P12_BASE64" ]; then
+            echo "mode=signed" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::SIGNING_CERT_P12_BASE64 not set — building an ad-hoc signed IPA (fine for sideloading with e-sign, which re-signs on device)."
+            echo "mode=adhoc" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Import code-signing certificate
+        if: steps.signing.outputs.mode == 'signed'
         env:
           CERT_P12_BASE64: ${{ secrets.SIGNING_CERT_P12_BASE64 }}
           CERT_PASSWORD: ${{ secrets.SIGNING_CERT_PASSWORD }}
-          KEYCHAIN_PATH: ${{ runner.temp }}/gitlite-signing.keychain-db
         run: |
-          if [ -z "$CERT_P12_BASE64" ]; then
-            echo "::error::Missing secret SIGNING_CERT_P12_BASE64 (base64 of the .p12 export)."
-            exit 1
-          fi
           echo "$CERT_P12_BASE64" | base64 --decode > ${{ runner.temp }}/signing.p12
           security create-keychain -p actions ${{ runner.temp }}/gitlite-signing.keychain-db
           security set-keychain-settings -lock-timeout 21600 ${{ runner.temp }}/gitlite-signing.keychain-db
@@ -45,20 +56,21 @@ jobs:
           security find-identity -v -p codesigning ${{ runner.temp }}/gitlite-signing.keychain-db
 
       - name: Install provisioning profile
+        if: steps.signing.outputs.mode == 'signed'
         env:
           PROFILE_BASE64: ${{ secrets.PROVISIONING_PROFILE_BASE64 }}
         run: |
           if [ -z "$PROFILE_BASE64" ]; then
-            echo "::error::Missing secret PROVISIONING_PROFILE_BASE64 (base64 of the .mobileprovision)."
+            echo "::error::SIGNING_CERT_P12_BASE64 is set but PROVISIONING_PROFILE_BASE64 is missing."
             exit 1
           fi
           mkdir -p ~/Library/MobileDevice/Provisioning\ Profiles
           echo "$PROFILE_BASE64" | base64 --decode > ~/Library/MobileDevice/Provisioning\ Profiles/gitlite.mobileprovision
 
-      - name: Write export options
+      - name: Write export options (signed)
+        if: steps.signing.outputs.mode == 'signed'
         env:
           TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
-          BUNDLE_ID: com.gitlite.app
           PROFILE_NAME: ${{ secrets.PROVISIONING_PROFILE_NAME }}
         run: |
           cat > ${{ runner.temp }}/ExportOptions.plist <<EOF
@@ -74,7 +86,7 @@ jobs:
             <string>manual</string>
             <key>provisioningProfiles</key>
             <dict>
-              <key>${BUNDLE_ID}</key>
+              <key>com.gitlite.app</key>
               <string>${PROFILE_NAME}</string>
             </dict>
             <key>stripSwiftSymbols</key>
@@ -85,7 +97,31 @@ jobs:
           </plist>
           EOF
 
-      - name: Archive
+      - name: Write export options (ad-hoc fallback)
+        if: steps.signing.outputs.mode == 'adhoc'
+        run: |
+          cat > ${{ runner.temp }}/ExportOptions.plist <<'EOF'
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0">
+          <dict>
+            <key>method</key>
+            <string>ad-hoc</string>
+            <key>signingStyle</key>
+            <string>manual</string>
+            <key>stripSwiftSymbols</key>
+            <true/>
+            <key>uploadSymbols</key>
+            <false/>
+          </dict>
+          </plist>
+          EOF
+
+      - name: Archive (signed)
+        if: steps.signing.outputs.mode == 'signed'
+        env:
+          TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          PROFILE_NAME: ${{ secrets.PROVISIONING_PROFILE_NAME }}
         run: |
           xcodebuild \
             -project gitlite.xcodeproj \
@@ -95,8 +131,21 @@ jobs:
             -archivePath ${{ runner.temp }}/gitlite.xcarchive \
             CODE_SIGN_STYLE=Manual \
             CODE_SIGN_IDENTITY="Apple Development" \
-            PROVISIONING_PROFILE_SPECIFIER="${{ secrets.PROVISIONING_PROFILE_NAME }}" \
-            DEVELOPMENT_TEAM="${{ secrets.APPLE_TEAM_ID }}" \
+            PROVISIONING_PROFILE_SPECIFIER="${PROFILE_NAME}" \
+            DEVELOPMENT_TEAM="${TEAM_ID}" \
+            archive
+
+      - name: Archive (ad-hoc fallback)
+        if: steps.signing.outputs.mode == 'adhoc'
+        run: |
+          xcodebuild \
+            -project gitlite.xcodeproj \
+            -scheme gitlite \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -archivePath ${{ runner.temp }}/gitlite.xcarchive \
+            CODE_SIGN_STYLE=Manual \
+            CODE_SIGN_IDENTITY="-" \
             archive
 
       - name: Export IPA
