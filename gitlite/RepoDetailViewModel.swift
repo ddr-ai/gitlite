@@ -72,7 +72,7 @@ final class RepoDetailViewModel: ObservableObject {
 
     func download(artifact: Artifact) async {
         await performDownload {
-            try await GitHubAPI.shared.downloadArtifact(owner: owner, repo: repo, artifact: artifact)
+            try await GitHubAPI.shared.downloadArtifact(owner: self.owner, repo: self.repo, artifact: artifact)
         }
     }
 
