@@ -35,7 +35,7 @@ jobs:
           if [ -n "$CERT_P12_BASE64" ]; then
             echo "mode=signed" >> "$GITHUB_OUTPUT"
           else
-            echo "::warning::SIGNING_CERT_P12_BASE64 not set — building an ad-hoc signed IPA (fine for sideloading with e-sign, which re-signs on device)."
+            echo "::warning::SIGNING_CERT_P12_BASE64 not set — building an UNSIGNED IPA for sideloading with e-sign, which signs it on-device with your own certificate."
             echo "mode=adhoc" >> "$GITHUB_OUTPUT"
           fi
 
@@ -97,26 +97,6 @@ jobs:
           </plist>
           EOF
 
-      - name: Write export options (ad-hoc fallback)
-        if: steps.signing.outputs.mode == 'adhoc'
-        run: |
-          cat > ${{ runner.temp }}/ExportOptions.plist <<'EOF'
-          <?xml version="1.0" encoding="UTF-8"?>
-          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-          <plist version="1.0">
-          <dict>
-            <key>method</key>
-            <string>ad-hoc</string>
-            <key>signingStyle</key>
-            <string>manual</string>
-            <key>stripSwiftSymbols</key>
-            <true/>
-            <key>uploadSymbols</key>
-            <false/>
-          </dict>
-          </plist>
-          EOF
-
       - name: Archive (signed)
         if: steps.signing.outputs.mode == 'signed'
         env:
@@ -135,7 +115,7 @@ jobs:
             DEVELOPMENT_TEAM="${TEAM_ID}" \
             archive
 
-      - name: Archive (ad-hoc fallback)
+      - name: Archive (unsigned, for e-sign sideloading)
         if: steps.signing.outputs.mode == 'adhoc'
         run: |
           xcodebuild \
@@ -144,11 +124,13 @@ jobs:
             -configuration Release \
             -destination 'generic/platform=iOS' \
             -archivePath ${{ runner.temp }}/gitlite.xcarchive \
-            CODE_SIGN_STYLE=Manual \
-            CODE_SIGN_IDENTITY="-" \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
             archive
 
-      - name: Export IPA
+      - name: Export IPA (signed)
+        if: steps.signing.outputs.mode == 'signed'
         run: |
           xcodebuild -exportArchive \
             -archivePath ${{ runner.temp }}/gitlite.xcarchive \
@@ -156,6 +138,18 @@ jobs:
             -exportPath ${{ runner.temp }}/ipa
           ls -lh ${{ runner.temp }}/ipa
           cp ${{ runner.temp }}/ipa/gitlite.ipa ${{ runner.temp }}/gitlite.ipa
+
+      - name: Package IPA (unsigned, for e-sign sideloading)
+        if: steps.signing.outputs.mode == 'adhoc'
+        run: |
+          APP_PATH="${{ runner.temp }}/gitlite.xcarchive/Products/Applications/gitlite.app"
+          test -d "$APP_PATH"
+          mkdir -p ${{ runner.temp }}/ipa/Payload
+          cp -R "$APP_PATH" ${{ runner.temp }}/ipa/Payload/
+          cd ${{ runner.temp }}/ipa
+          zip -q -r gitlite.ipa Payload
+          ls -lh gitlite.ipa
+          cp gitlite.ipa ${{ runner.temp }}/gitlite.ipa
 
       - name: Upload IPA artifact
         uses: actions/upload-artifact@v4
