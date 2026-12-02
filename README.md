@@ -4,7 +4,7 @@ An iOS app (SwiftUI) that manages your GitHub repositories from your iPhone:
 
 - **Repository list** — every repo on your account, auto-refreshing every 30 s so new repos appear automatically (plus pull-to-refresh and search).
 - **Create / delete** — create a new repository from the `+` button, delete any repo from its detail screen (with confirmation).
-- **Artifacts** — per-repo screen listing workflow artifacts and release assets; tap the download button and use **Save to Files** to store them directly in the iPhone Files app (e.g. the `gitlite.ipa` produced by CI).
+- **Artifacts** — per-repo screen listing workflow artifacts and release assets; tap the download button to store them directly in the iPhone Files app (e.g. the `gitlite.ipa` produced by CI). Downloads are written to the app's Documents folder, which is exposed to Files via `UIFileSharingEnabled`/`LSSupportsOpeningDocumentsInPlace` in `Info.plist` — required because sideloaded apps (e-sign etc.) are otherwise not allowed to save to Files; a share sheet ("Save to Files") is also offered.
 - **GitHub Actions** — per-repo view of all workflow runs (auto-refreshing while a run is in progress), drill into jobs and read full logs with error lines highlighted and searchable.
 - **Self-hosting build** — a GitHub Actions workflow (`build-ipa.yml`) builds an IPA of this app on a macOS runner and uploads it as the `gitlite-ipa` artifact, ready to sideload with a signing app such as e-sign.
 

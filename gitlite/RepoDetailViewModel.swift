@@ -89,8 +89,12 @@ final class RepoDetailViewModel: ObservableObject {
         defer { isDownloading = false }
         do {
             let url = try await operation()
+            let documents = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
+            let destination = documents.appendingPathComponent(url.lastPathComponent)
+            try? FileManager.default.removeItem(at: destination)
+            try FileManager.default.copyItem(at: url, to: destination)
             shareItem = IdentifiableURL(url: url)
-            downloadMessage = "Ready: \(url.lastPathComponent) — use Save to Files."
+            downloadMessage = "Saved to Files: \(destination.lastPathComponent) (visible in the Files app under gitlite)."
         } catch {
             errorMessage = error.localizedDescription
         }
