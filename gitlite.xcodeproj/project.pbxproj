@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		FE0000000000000000000090 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = FE0000000000000000000091 /* Assets.xcassets */; };
 		FE0000000000000000000001 /* gitliteApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE0000000000000000000010 /* gitliteApp.swift */; };
 		FE0000000000000000000002 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE0000000000000000000011 /* Models.swift */; };
 		FE0000000000000000000003 /* Keychain.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE0000000000000000000012 /* Keychain.swift */; };
@@ -29,6 +30,7 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		FE0000000000000000000091 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		FE0000000000000000000050 /* gitlite.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = gitlite.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		FE0000000000000000000051 /* gitliteTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = gitliteTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		FE0000000000000000000010 /* gitliteApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = gitliteApp.swift; sourceTree = "<group>"; };
@@ -73,6 +75,7 @@
 		FE0000000000000000000071 /* gitlite */ = {
 			isa = PBXGroup;
 			children = (
+				FE0000000000000000000091 /* Assets.xcassets */,
 				FE0000000000000000000010 /* gitliteApp.swift */,
 				FE0000000000000000000011 /* Models.swift */,
 				FE0000000000000000000012 /* Keychain.swift */,
@@ -181,6 +184,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				FE0000000000000000000090 /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -270,6 +274,7 @@
 		FE00000000000000000000B2 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
@@ -287,6 +292,7 @@
 		FE00000000000000000000B3 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
