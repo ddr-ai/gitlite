@@ -1,0 +1,375 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		FE0000000000000000000090 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = FE0000000000000000000091 /* Assets.xcassets */; };
+		FE0000000000000000000001 /* gitliteApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE0000000000000000000010 /* gitliteApp.swift */; };
+		FE0000000000000000000002 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE0000000000000000000011 /* Models.swift */; };
+		FE0000000000000000000003 /* Keychain.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE0000000000000000000012 /* Keychain.swift */; };
+		FE0000000000000000000004 /* GitHubAPI.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE0000000000000000000013 /* GitHubAPI.swift */; };
+		FE0000000000000000000005 /* ReposViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE0000000000000000000014 /* ReposViewModel.swift */; };
+		FE0000000000000000000006 /* RepoDetailViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE0000000000000000000015 /* RepoDetailViewModel.swift */; };
+		FE0000000000000000000007 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE0000000000000000000016 /* ContentView.swift */; };
+		FE0000000000000000000008 /* RepoDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE0000000000000000000017 /* RepoDetailView.swift */; };
+		FE0000000000000000000009 /* gitliteTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE0000000000000000000020 /* gitliteTests.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		FE0000000000000000000030 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = FE0000000000000000000040 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = FE00000000000000000000F0;
+			remoteInfo = gitlite;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		FE0000000000000000000091 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		FE0000000000000000000050 /* gitlite.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = gitlite.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		FE0000000000000000000051 /* gitliteTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = gitliteTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		FE0000000000000000000010 /* gitliteApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = gitliteApp.swift; sourceTree = "<group>"; };
+		FE0000000000000000000011 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		FE0000000000000000000012 /* Keychain.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Keychain.swift; sourceTree = "<group>"; };
+		FE0000000000000000000013 /* GitHubAPI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GitHubAPI.swift; sourceTree = "<group>"; };
+		FE0000000000000000000014 /* ReposViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReposViewModel.swift; sourceTree = "<group>"; };
+		FE0000000000000000000015 /* RepoDetailViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RepoDetailViewModel.swift; sourceTree = "<group>"; };
+		FE0000000000000000000016 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		FE0000000000000000000017 /* RepoDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RepoDetailView.swift; sourceTree = "<group>"; };
+		FE0000000000000000000018 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		FE0000000000000000000020 /* gitliteTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = gitliteTests.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		FE0000000000000000000060 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FE0000000000000000000061 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		FE0000000000000000000070 = {
+			isa = PBXGroup;
+			children = (
+				FE0000000000000000000071 /* gitlite */,
+				FE0000000000000000000072 /* gitliteTests */,
+				FE0000000000000000000073 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		FE0000000000000000000071 /* gitlite */ = {
+			isa = PBXGroup;
+			children = (
+				FE0000000000000000000091 /* Assets.xcassets */,
+				FE0000000000000000000010 /* gitliteApp.swift */,
+				FE0000000000000000000011 /* Models.swift */,
+				FE0000000000000000000012 /* Keychain.swift */,
+				FE0000000000000000000013 /* GitHubAPI.swift */,
+				FE0000000000000000000014 /* ReposViewModel.swift */,
+				FE0000000000000000000015 /* RepoDetailViewModel.swift */,
+				FE0000000000000000000016 /* ContentView.swift */,
+				FE0000000000000000000017 /* RepoDetailView.swift */,
+				FE0000000000000000000018 /* Info.plist */,
+			);
+			path = gitlite;
+			sourceTree = "<group>";
+		};
+		FE0000000000000000000072 /* gitliteTests */ = {
+			isa = PBXGroup;
+			children = (
+				FE0000000000000000000020 /* gitliteTests.swift */,
+			);
+			path = gitliteTests;
+			sourceTree = "<group>";
+		};
+		FE0000000000000000000073 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				FE0000000000000000000050 /* gitlite.app */,
+				FE0000000000000000000051 /* gitliteTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		FE00000000000000000000F0 /* gitlite */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = FE00000000000000000000A0 /* Build configuration list for PBXNativeTarget "gitlite" */;
+			buildPhases = (
+				FE0000000000000000000062 /* Sources */,
+				FE0000000000000000000060 /* Frameworks */,
+				FE0000000000000000000063 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = gitlite;
+			productName = gitlite;
+			productReference = FE0000000000000000000050 /* gitlite.app */;
+			productType = "com.apple.product-type.application";
+		};
+		FE0000000000000000000080 /* gitliteTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = FE00000000000000000000A1 /* Build configuration list for PBXNativeTarget "gitliteTests" */;
+			buildPhases = (
+				FE0000000000000000000064 /* Sources */,
+				FE0000000000000000000061 /* Frameworks */,
+				FE0000000000000000000065 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				FE0000000000000000000081 /* PBXTargetDependency */,
+			);
+			name = gitliteTests;
+			productName = gitliteTests;
+			productReference = FE0000000000000000000051 /* gitliteTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		FE0000000000000000000040 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastUpgradeCheck = 1500;
+				TargetAttributes = {
+					FE00000000000000000000F0 = {
+						CreatedOnToolsVersion = 15.0;
+					};
+					FE0000000000000000000080 = {
+						CreatedOnToolsVersion = 15.0;
+					};
+				};
+			};
+			buildConfigurationList = FE00000000000000000000A2 /* Build configuration list for PBXProject "gitlite" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = FE0000000000000000000070;
+			productRefGroup = FE0000000000000000000073 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				FE00000000000000000000F0 /* gitlite */,
+				FE0000000000000000000080 /* gitliteTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		FE0000000000000000000063 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				FE0000000000000000000090 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FE0000000000000000000065 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		FE0000000000000000000062 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				FE0000000000000000000001 /* gitliteApp.swift in Sources */,
+				FE0000000000000000000002 /* Models.swift in Sources */,
+				FE0000000000000000000003 /* Keychain.swift in Sources */,
+				FE0000000000000000000004 /* GitHubAPI.swift in Sources */,
+				FE0000000000000000000005 /* ReposViewModel.swift in Sources */,
+				FE0000000000000000000006 /* RepoDetailViewModel.swift in Sources */,
+				FE0000000000000000000007 /* ContentView.swift in Sources */,
+				FE0000000000000000000008 /* RepoDetailView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FE0000000000000000000064 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				FE0000000000000000000009 /* gitliteTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		FE0000000000000000000081 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = FE00000000000000000000F0 /* gitlite */;
+			targetProxy = FE0000000000000000000030 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		FE00000000000000000000B0 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		FE00000000000000000000B1 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		FE00000000000000000000B2 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = gitlite/Info.plist;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.gitlite.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		FE00000000000000000000B3 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = gitlite/Info.plist;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.gitlite.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		FE00000000000000000000B4 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.gitlite.app.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/gitlite.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/gitlite";
+			};
+			name = Debug;
+		};
+		FE00000000000000000000B5 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.gitlite.app.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/gitlite.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/gitlite";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		FE00000000000000000000A0 /* Build configuration list for PBXNativeTarget "gitlite" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				FE00000000000000000000B2 /* Debug */,
+				FE00000000000000000000B3 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		FE00000000000000000000A1 /* Build configuration list for PBXNativeTarget "gitliteTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				FE00000000000000000000B4 /* Debug */,
+				FE00000000000000000000B5 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		FE00000000000000000000A2 /* Build configuration list for PBXProject "gitlite" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				FE00000000000000000000B0 /* Debug */,
+				FE00000000000000000000B1 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = FE0000000000000000000040 /* Project object */;
+}
